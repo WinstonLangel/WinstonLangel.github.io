@@ -36,7 +36,7 @@ Some pics(schematic, simulation and pcb):
 项目指标：
 
 - 系统：预处理(AGC) → C 点(VC) → 高通+功放(输出 VA→8Ω/4W，≥2W) / 低通+功放(输出 VB→4Ω/8W，≥4W)
-- 输入 100Hz~20kHz，20~200mVpp；AGC 预处理级决定省略，用信号发生器直驱 VC
+- 输入 100Hz到20kHz，20到200mVpp；AGC 预处理级决定省略，用信号发生器直驱 VC
 - 高低通 fc=2kHz(±100Hz)，阻带 ≥24dB/oct，带内波动 ≤3dB
 - VA/VB 在 2kHz 相位差 |Δφ| ≤10°(mod 360)
 - A/B/C/S 必须预留测试口并标签
