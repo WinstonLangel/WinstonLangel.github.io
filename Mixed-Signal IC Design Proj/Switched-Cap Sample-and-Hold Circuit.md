@@ -122,7 +122,7 @@ $$\overline{v_n^2}=\int_0^\infty\frac{4kTR}{1+(2\pi fRC)^2}df=\frac{2kT}{C}\qqua
 
 (the single-sided convention; the double-sided result is kT/C). The striking result is that the R cancels: **kT/C noise is independent of R**, which is the sampling capacitor's destiny. Flicker noise, v_n² = K/(C_ox·WL)·(1/f), scales inversely with area and dominates at low frequency. Applying the kT/C bound that thermal noise must not exceed quantization noise,
 
-$$\frac{kT}{C_s}\le\frac{(V_{FS}/2^n)^2}{12}\;\Longrightarrow\;C_s\ge 12kT\left(\frac{2^n}{V_{FS}}\right)^2\approx52.14\ \mathrm{fF}\qquad (2.y)$$
+$$\frac{kT}{C_s}\le\frac{(V_{FS}/2^n)^2}{12}\Longrightarrow\;\C_s\ge 12kT\left(\frac{2^n}{V_{FS}}\right)^2\approx52.14\ \mathrm{fF}\qquad (2.y)$$
 
 for n = 10 bit and V_FS = 1 V; the factor 12 comes from LSB²/12, the quantization-noise power. In practice C1 = 400 fF and C2 = 200 fF were chosen, leaving margin for amplifier parasitics.
 
@@ -140,7 +140,7 @@ In the two phases (Fig. 4.16/4.17): when CLK = 0 the bootstrapping capacitor C_B
 
 **Gate-edge quality and the inverter.** Chapter 6 uses three self-built CMOS inverters (the NOT blocks) solely to generate the complementary clocks P1N/P2N/P3N from the ideal clock sources P1/P2/P3. A common misconception — which I initially shared — is that this block "only affects the clock and changes nothing else." In fact, in a bottom-plate-sampling SC circuit the entire accuracy rests on P3 turning off *before* P1; this lead time is generated through the inverter path. For a MOS inverter driving a capacitive load C_L,
 
-$$I_d\approx\tfrac12\mu C_{ox}\frac{W}{L}V_{ov}^2,\qquad C_L\frac{dv}{dt}=I_d\;\Longrightarrow\;\frac{dv}{dt}=\frac{I_d}{C_L},\qquad t_{pd}\approx\frac{C_LV_{DD}}{2I_d}\qquad (4.8)$$
+$$I_d\approx\tfrac12\mu C_{ox}\frac{W}{L}V_{ov}^2,\qquad C_L\frac{dv}{dt}=I_d\Longrightarrow\frac{dv}{dt}=\frac{I_d}{C_L},\qquad t_{pd}\approx\frac{C_LV_{DD}}{2I_d}\qquad (4.8)$$
 
 so increasing width raises drive current, steepens the edge, and reduces propagation delay. Edge quality is measured by four quantities: rise/fall time t_r/t_f (10%–90%), propagation delay t_pd (50%–50%), the non-overlap dead time between phases, and jitter/overshoot. A slow edge keeps the switch in the vicinity of V_TH longer, blurring the sampling instant; a time error Δt becomes a voltage error ΔV = (dV_in/dt)·Δt, which appears as harmonics. The measured effect of widening the NOT devices from 2 µm to 13.5 µm was a systematic THD improvement of roughly 8 dB in modes 2 and 3 (Section 6.5); this is consistent with, but does not by itself prove, the timing-precision mechanism, because modes 2 and 3 have more complex switching networks and are more timing-sensitive than mode 1. I label the attribution to edge quality a well-supported inference, not a proven causal chain.
 
@@ -220,7 +220,7 @@ $$G_{TG}(x)=G_n+G_p=\mu_n C_{ox}\frac{W_n}{L}(V_{DD}-x-V_{THn})+\mu_p C_{ox}\fra
 
 The whole design rule falls out of demanding that this conductance not move with the signal:
 
-$$\frac{dG_{TG}}{dx}=-\mu_n C_{ox}\frac{W_n}{L}+\mu_p C_{ox}\frac{W_p}{L}=0\;\Longrightarrow\;\frac{W_p}{W_n}=\frac{\mu_n}{\mu_p}\equiv n_a\approx2.5\qquad (4.6b)$$
+$$\frac{dG_{TG}}{dx}=-\mu_n C_{ox}\frac{W_n}{L}+\mu_p C_{ox}\frac{W_p}{L}=0\Longrightarrow\frac{W_p}{W_n}=\frac{\mu_n}{\mu_p}\equiv n_a\approx2.5\qquad (4.6b)$$
 
 If, in addition, V_THn ≈ |V_THp|, the x terms cancel completely and G_TG ≈ μ_n C_ox(W_n/L)(V_DD − 2V_TH) is flat over the full swing — that is the rigorous content of "na = 2.5 linearizes the switch." In the real device the NMOS body effect raises V_THn as its source rises with x, so the conductance minimum (resistance maximum) is pushed slightly above mid-supply; this is why the measured R_on sweep peaked near 1.15 V rather than 0.9 V, which I take as confirmation that the model, not the fixture, was behaving as expected.
 
@@ -324,13 +324,13 @@ The simulation flow for each mode was: (1) ADE L transient, 3 µs, conservative;
 
 The precision expression, in its clean form, is
 
-$$\text{precision}=-\log_2\!\left(\frac{|2-V_2/V_1|}{2}\right)$$
+$$\text{precision}=-\log_2\left(\frac{|2-V_2/V_1|}{2}\right)$$
 
 where V1 = value(V(out,pp,diff), 1.28 µs) is taken at the instant P2 is about to fall, and V2 = value(V(in,pp,diff), 1.26987 µs) is taken at the instant P1 has fully fallen — the two ends of the *same* stored sample. The choice of these two instants has a physical basis: at P1's falling edge the sampling switch opens and freezes the capacitor charge, so only then does the input value equal the stored value; at P2's falling edge the output has finished settling but has not yet been contaminated by the injection and feedthrough of the falling edge itself. (I confirmed the latter effect visually: Vout sat at 930.95 mV through the hold phase, was lifted to 932.03 mV by P2's falling edge, and stayed there — a 1.08 mV clock-feedthrough step that must not enter the precision calculation.)
 
 The power expression is
 
-$$P=\left|\;\text{average}\big(\text{clip}(I(\text{VDD}),t_1,t_2)\big)\cdot V_{DD}\right|$$
+$$P=\left|\text{average}\big(\text{clip}(I(\text{VDD}),t_1,t_2)\big)\cdot V_{DD}\right|$$
 
 with the current measured through a series source in the supply, clipped to one complete steady-state period (e.g., 640–660 ns), averaged, and multiplied by the instantaneous AVDD using value(VT("/AVDD"),1u) so the same expression works at all voltage corners. The absolute value handles the current-direction sign.
 
@@ -473,3 +473,33 @@ By the end of November 2026 the foundation training was substantially complete. 
 ### Appendix B — Key equations index
 
 Eq. 3.1–3.6 sampling theorem; Eq. 4.1a–4.1d triode I–V and NMOS/PMOS on-resistance versus input level; Eq. 4.2–4.5 on-resistance, charge injection, clock feedthrough, kT/C noise; Eq. 4.6a–4.6b transmission-gate conductance and the mobility-ratio (na = 2.5) linearization condition; Eq. 4.7 / 4.7a bootstrapped on-resistance; Eq. 4.8 inverter drive strength; Eq. 5.1 gm/Id; Eq. 5.2 fT·gm/Id; Eq. 5.3–5.6 Miller theorem; Eq. 5.7 nulling resistor; Eq. 5.8–5.10 two-stage gain, folded-cascode gain, poles/zeros and GBW; Eq. 5.11 differential/common-mode definitions; Eq. 5.12 offset, CMRR and PSRR; Eq. 6.25 slew symmetry. Additional working equations: SC gain V(out,diff) = (C1/C2)·V(in,diff) + (Vrefp − Vrefn); kT/C capacitor bound; precision = −log₂(|2 − V2/V1|/2); power = |average(clip(I_VDD))·VDD|.
+
+### Appendix C — Simulation logs
+
+<img width="1578" height="976" alt="2ea7b2901c71771c6e4e4ca80164ebbe" src="https://github.com/user-attachments/assets/a3a706c7-c238-4556-ab7e-45698d23bae0" />
+
+<img width="2358" height="1080" alt="d0cf52b870eca27b3e92698ff3f6cf8b" src="https://github.com/user-attachments/assets/ea233fe1-6e4a-43cd-8e69-8e6a1ba325ee" />
+
+<img width="2066" height="134" alt="3249af9e8fc4eb3c154f241b4c4b0d00" src="https://github.com/user-attachments/assets/42567ccd-a5d5-4bdf-9a0e-ac35d0849f7c" />
+
+<img width="2006" height="136" alt="c5cd9aa9f25e70d9db15c2a59b3412fc" src="https://github.com/user-attachments/assets/2059bb0a-3c22-4876-92e0-3d37ca525df4" />
+
+<img width="242" height="130" alt="53e0b03e44ab5aea15bb4d59a8c3360e" src="https://github.com/user-attachments/assets/62f66d4e-8ce6-4ae7-a90d-4331d30eab1c" />
+
+<img width="2074" height="138" alt="a29cc5cce8daae4c64205bf9a01dae11" src="https://github.com/user-attachments/assets/94ae5d93-ed1c-473c-9549-82b09711bffa" />
+
+<img width="2008" height="132" alt="6206b1d2a046fdb5e847ab367d20b8f0" src="https://github.com/user-attachments/assets/0a774e25-d3d3-4bc9-9198-94c34c7d2834" />
+
+<img width="244" height="132" alt="6d5bc9ab76b3cda929d1628a5cbcce24" src="https://github.com/user-attachments/assets/73d0c4b6-b971-4311-b2a7-fdd5b9b82399" />
+
+<img width="2072" height="136" alt="050fa07905270846786a3c294f69edfb" src="https://github.com/user-attachments/assets/c1dc1d29-4486-43d8-b208-42d79d355900" />
+
+<img width="2010" height="132" alt="08e7b4f914fb502bdacfb905706b787c" src="https://github.com/user-attachments/assets/c1f7b26e-360b-40cf-81c3-b2f2117874ad" />
+
+<img width="252" height="134" alt="9cec0a9a8f6575d3670aa606f430b934" src="https://github.com/user-attachments/assets/e75d2a32-e8d7-48e2-ab4a-275c42bda019" />
+
+
+
+
+
+
