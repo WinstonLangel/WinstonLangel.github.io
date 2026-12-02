@@ -404,3 +404,9 @@ Common to all: L = 0.6 µm, multiplier = 1, g_m/I_d = 10. The hand note groups M
 ### Appendix C — Key equations index
 
 Eq. 2.1 two-stage gain; Eq. 2.2 intrinsic-gain requirement from the 35 dB per-stage budget; Eq. 2.3 width from I_d/(I_d/W); Eq. 2.4 GBW-to-g_m relation; Eq. 2.5 second pole; Eq. 2.6 slew rate and the inequality direction; Eq. 5.1 AC magnitude to dB reading; Eq. 5.2 ICMR tracking error; Eq. 5.3 CMRR indirect method. Working relations: g_m/I_d = 2/V_ov (long-channel reference); CMRR = A_d/A_cm; SR = I/C_C.
+
+### Appendix D — Simulation logs
+<img width="1704" height="1920" alt="66f7424fad597205f9d806a69feb17b0" src="https://github.com/user-attachments/assets/f3a312b8-7417-490e-aff7-4057331a2323" />
+
+<img width="1272" height="676" alt="ed51ed0ec30f401668a94b488f30fedf" src="https://github.com/user-attachments/assets/4f5d22c2-2324-448a-ad7b-a671ebb7a6fc" />
+
